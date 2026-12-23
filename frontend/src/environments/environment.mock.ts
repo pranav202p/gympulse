@@ -6,4 +6,11 @@ export const environment: Environment = {
   apiUrl: '/api/v1',
   wsUrl: '/ws',
   interceptors: [mockApiInterceptor],
+  routes: [
+    {
+      path: 'gallery',
+      title: 'GymPulse gallery',
+      loadComponent: () => import('../mocks/gallery/gallery.component'),
+    },
+  ],
 };

@@ -1,0 +1,5 @@
+/* Used by the mock configuration only. tsconfig.app.json leaves mocks out. */
+{
+  "extends": "./tsconfig.app.json",
+  "exclude": ["src/**/*.spec.ts"]
+}

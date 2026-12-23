@@ -9,16 +9,17 @@ else is secondary to that.
   targets are at least 44px.
 - Capacity is drawn as one segment per unit, filled when occupied, next to a
   text count ("1 of 3 free"). It is the product's signature element; use the
-  same component everywhere. Above about 10 units, switch to a single bar.
+  same component everywhere. Above 10 units it switches to a
+  single bar. Built as `app-capacity-meter`.
 - Calm surfaces, strong type. Colour is mostly reserved for availability, so
   status stands out. One accent colour for actions.
 - Avoid the generic template look: purple gradients, glass panels, a grid of
   identical shadowed cards, emoji as icons, marketing copy inside the app.
 - Light and dark themes both follow the system setting.
 
-In the design-system slice, build one real screen (the equipment list with
-sample data) and show it to the user before building the remaining components.
-Changing direction is cheap at that point and expensive afterwards.
+The user approved this direction with the equipment list in `/gallery`. Assemble
+new screens from the shared components there, and show a mockup before adding a
+new visual idea.
 
 ## Tokens
 

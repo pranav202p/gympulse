@@ -19,6 +19,11 @@ specs in `docs/specs`, the API contract in `../backend/docs/api-contract.md`.
 - Signals hold view state. There is no zone.js, so plain fields do not update
   the view.
 
+## UI
+- Colours, sizes and spacing come from the variables in `src/styles.scss`.
+- Reuse `shared/ui`. With `npm run start:mock`, `/gallery` shows every component.
+- Status colours are for availability only. Status always has text as well.
+
 ## Rules
 - Reactive forms only. No `any`.
 - No new dependency without the user's approval.

@@ -50,9 +50,10 @@ frontend/
         │   │   ├── session.model.ts
         │   │   └── problem-detail.model.ts
         │   ├── ui/
-        │   │   ├── status-badge/            # text label + color for AVAILABLE/LIMITED/FULL
-        │   │   ├── loading-spinner/
-        │   │   ├── empty-state/
+        │   │   ├── availability/            # "1 of 3 free" or "Full", coloured by status
+        │   │   ├── capacity-meter/          # plates on a bar, one per unit
+        │   │   ├── button/
+        │   │   ├── state/                   # list skeleton, empty and error message
         │   │   └── confirm-dialog/
         │   └── pipes/
         │       └── duration.pipe.ts
@@ -77,8 +78,8 @@ frontend/
             │   ├── equipment.store.ts       # signal state per gym, merges WebSocket updates
             │   ├── equipment-list/
             │   │   └── equipment-list.component.ts
-            │   └── equipment-card/
-            │       └── equipment-card.component.ts
+            │   └── equipment-row/
+            │       └── equipment-row.component.ts
             │
             └── admin/
                 ├── admin.routes.ts          # guarded by role.guard

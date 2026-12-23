@@ -1,0 +1,20 @@
+@let item = equipment();
+<div class="row">
+  <div class="name">
+    <h2>{{ item.name }}</h2>
+    <p class="summary">{{ summary() }}</p>
+  </div>
+  <app-availability
+    [free]="item.availableCount"
+    [capacity]="item.capacity"
+    [status]="item.status"
+  />
+  <div class="footer">
+    <app-capacity-meter
+      [capacity]="item.capacity"
+      [occupied]="item.occupiedCount"
+      [status]="item.status"
+    />
+    <div class="action"><ng-content /></div>
+  </div>
+</div>

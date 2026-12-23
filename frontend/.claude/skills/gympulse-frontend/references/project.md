@@ -13,7 +13,8 @@ Angular 22, SCSS, strict TypeScript, Vitest, no zone.js. Spring Boot backend on
 `http://localhost:8080`, base path `/api/v1`. The remote is a GitHub repository.
 The intended folder layout is in `frontend/docs/folder_structure.md`.
 
-`src/app` holds only the root component; each slice adds the folders it needs.
+Each slice adds the folders it needs under `src/app`. `npm run start:mock` serves
+every shared component at `/gallery`; add new ones there.
 
 ## Roadmap
 
@@ -21,11 +22,11 @@ Status: `todo`, `in review`, `done`.
 
 | # | Slice | Contains | Status |
 |---|---|---|---|
-| 0 | foundation | Angular 22, lint, CI, dev proxy, mocks, `CLAUDE.md` | in review |
-| 1 | design-system | Tokens, themes, app shell, button, field, status badge, empty/error/loading states | todo |
-| 2 | auth | Login, register, token handling, interceptors, guards | todo |
+| 0 | foundation | Angular 22, lint, CI, dev proxy, mocks, `CLAUDE.md` | done |
+| 1 | design-system | Tokens, themes, app shell, button, capacity meter, availability, equipment row, empty/error/loading states | in review |
+| 2 | auth | Login, register, form fields, token handling, interceptors, guards | todo |
 | 3 | gyms | Gym list and selection | todo |
-| 4 | equipment-list | Availability per gym, filter by type and status | todo |
+| 4 | equipment-list | Availability per gym from the existing equipment row, filter by type and status | todo |
 | 5 | sessions | Start, finish, elapsed time, restore after reload | todo |
 | 6 | realtime | STOMP updates, reconnect and refetch | todo |
 | 7 | admin | Gym and equipment management, role guard | todo |

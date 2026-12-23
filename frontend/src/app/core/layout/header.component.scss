@@ -1,0 +1,22 @@
+header {
+  background: var(--surface);
+  border-block-end: 1px solid var(--divider);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  max-inline-size: var(--content-width);
+  min-block-size: 3.5rem;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target);
+  color: var(--text);
+  font-weight: var(--weight-display);
+  text-decoration: none;
+}

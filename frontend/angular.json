@@ -78,7 +78,8 @@
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.mock.ts"
                 }
-              ]
+              ],
+              "tsConfig": "tsconfig.mock.json"
             }
           },
           "defaultConfiguration": "production"
