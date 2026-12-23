@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { AnnouncerService } from '../../a11y/announcer.service';
 import { ButtonComponent } from './button.component';
 
 @Component({
@@ -45,6 +46,7 @@ describe('ButtonComponent', () => {
 
   it('ignores clicks and submits while pending, and keeps focus and label', async () => {
     const { fixture, host, button } = await setup();
+    const announce = vi.spyOn(TestBed.inject(AnnouncerService), 'announce');
     button.focus();
     host.pending.set(true);
     await fixture.whenStable();
@@ -55,6 +57,7 @@ describe('ButtonComponent', () => {
     expect(document.activeElement).toBe(button);
     expect(button.getAttribute('aria-busy')).toBe('true');
     expect(button.getAttribute('aria-disabled')).toBe('true');
-    expect(button.textContent?.replace(/\s+/g, ' ').trim()).toBe('Start using , please wait');
+    expect(button.textContent?.trim()).toBe('Start using');
+    expect(announce).toHaveBeenCalledExactlyOnceWith('Start using, please wait');
   });
 });

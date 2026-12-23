@@ -1,14 +1,10 @@
-import { Component, ElementRef, inject, input } from '@angular/core';
+import { Component, ElementRef, effect, inject, input } from '@angular/core';
+import { AnnouncerService } from '../../a11y/announcer.service';
 
 /** Styles a native button or link, so keyboard and form behaviour stay native. */
 @Component({
   selector: 'button[app-button], a[app-button]',
-  template: `
-    <ng-content />
-    @if (pending()) {
-      <span class="visually-hidden">, please wait</span>
-    }
-  `,
+  template: '<ng-content />',
   styleUrl: './button.component.scss',
   host: {
     '[class.secondary]': "variant() === 'secondary'",
@@ -22,9 +18,18 @@ export class ButtonComponent {
   readonly pending = input(false);
 
   constructor() {
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const announcer = inject(AnnouncerService);
+
+    effect(() => {
+      if (!this.pending()) return;
+      const label = element.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+      announcer.announce(`${label}, please wait`);
+    });
+
     // `disabled` would drop keyboard focus, so a pending button stays focusable
     // and swallows clicks here, before any (click) handler or form submit runs.
-    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.addEventListener(
+    element.addEventListener(
       'click',
       (event) => {
         if (!this.pending()) return;

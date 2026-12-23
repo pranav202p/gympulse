@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { AnnouncerService } from '../../a11y/announcer.service';
 import { ListSkeletonComponent } from './list-skeleton.component';
 import { StateMessageComponent } from './state-message.component';
 
@@ -16,12 +17,13 @@ class HostComponent {}
 
 describe('list states', () => {
   it('announces loading once and hides the placeholder rows', async () => {
+    const announce = vi.spyOn(TestBed.inject(AnnouncerService), 'announce');
     const fixture = TestBed.createComponent(ListSkeletonComponent);
     fixture.componentRef.setInput('rows', 3);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(element.querySelector('[role=status]')?.textContent).toBe('Loading');
+    expect(announce).toHaveBeenCalledExactlyOnceWith('Loading');
     expect(element.querySelectorAll('[aria-hidden=true] .row')).toHaveLength(3);
   });
 

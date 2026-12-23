@@ -36,3 +36,4 @@ jobs:
       - run: npm run test:tools
       - run: npm run build
       - run: npm run check:no-mocks
+      - run: npm run build:mock

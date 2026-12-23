@@ -56,3 +56,11 @@
     transform: scaleX(0.1);
   }
 }
+
+/* High contrast mode replaces backgrounds, so draw with a system colour. */
+@media (forced-colors: active) {
+  :host(.pending)::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}

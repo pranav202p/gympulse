@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { AnnouncerService } from '../../shared/a11y/announcer.service';
 import { ShellComponent } from './shell.component';
 
 describe('ShellComponent', () => {
@@ -16,6 +17,15 @@ describe('ShellComponent', () => {
 
     expect(element.querySelectorAll('header')).toHaveLength(1);
     expect(element.querySelectorAll('main')).toHaveLength(1);
+  });
+
+  it('speaks announcements through a region that is always present', async () => {
+    const element = await render();
+    const region = element.querySelector('[role=status]');
+    expect(region?.textContent).toBe('');
+
+    TestBed.inject(AnnouncerService).announce('Loading');
+    await vi.waitFor(() => expect(region?.textContent).toBe('Loading'));
   });
 
   it('moves focus to the content from the skip link, which comes first', async () => {

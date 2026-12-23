@@ -58,7 +58,7 @@ token in `sessionStorage`, contract first with development mocks.
 | Equipment list | `GET /gyms/{id}/equipment` | `GET /equipment`, always empty | Blocks slice 4 without a mock |
 | Equipment by id, delete | Work by UUID | Take a `Long`; return null and do nothing | Not usable |
 | Equipment update | `PUT /equipment/{id}` | Missing | Blocks editing |
-| Equipment type | Includes `OTHER` | `FUNCTIONAL` instead | Agree one list |
+| Equipment type | Includes `OTHER` | `FUNCTIONAL` instead | Unknown types show as "Other"; agree one list |
 | Equipment status | LIMITED from half full | LIMITED from the first user; adds `OUT_OF_SERVICE` | Show the server's value; never compute it |
 | Occupied count | Computed from sessions | Sent by the client on create | Agree before the admin form |
 | `/users/me/session`, start, finish | Defined | Missing | Blocks slice 5 without a mock |

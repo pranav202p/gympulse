@@ -30,6 +30,12 @@ export const EQUIPMENT_STATUS_LABELS: Readonly<Record<EquipmentStatus, string>> 
   UNKNOWN: 'Status unknown',
 };
 
+export function toEquipmentType(value: unknown): EquipmentType {
+  return typeof value === 'string' && Object.hasOwn(EQUIPMENT_TYPE_LABELS, value)
+    ? (value as EquipmentType)
+    : 'OTHER';
+}
+
 export function toEquipmentStatus(value: unknown): EquipmentStatus {
   return typeof value === 'string' && Object.hasOwn(EQUIPMENT_STATUS_LABELS, value)
     ? (value as EquipmentStatus)

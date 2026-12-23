@@ -55,3 +55,11 @@
     opacity: 0.5;
   }
 }
+
+/* High contrast mode replaces backgrounds, so draw with a system colour. */
+@media (forced-colors: active) {
+  .block {
+    forced-color-adjust: none;
+    background: GrayText;
+  }
+}
