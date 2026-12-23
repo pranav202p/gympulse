@@ -19,7 +19,7 @@ frontend/
     ├── styles.scss                  # design tokens (CSS variables), global resets
     ├── environments/
     │   ├── environment.ts           # production: apiUrl '/api/v1', wsUrl '/ws'
-    │   └── environment.development.ts
+    │   └── environment.mock.ts       # sample data, npm run start:mock only
     │
     └── app/
         ├── app.component.ts
