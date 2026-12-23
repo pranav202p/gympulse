@@ -1,9 +1,6 @@
 import { HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { delay, of } from 'rxjs';
 
-/** tools/check-no-mocks.mjs searches production bundles for this text. */
-const MOCK_MARKER = '[gympulse-mock]';
-
 /** Long enough for loading states to be visible while developing. */
 const RESPONSE_DELAY_MS = 300;
 
@@ -32,7 +29,7 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  console.info(MOCK_MARKER, key);
+  console.info('[gympulse-mock]', key);
   const body = structuredClone(responses[key]);
   return of(new HttpResponse({ status: 200, url: req.url, body })).pipe(delay(RESPONSE_DELAY_MS));
 };

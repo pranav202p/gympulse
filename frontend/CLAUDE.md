@@ -8,6 +8,7 @@ specs in `docs/specs`, the API contract in `../backend/docs/api-contract.md`.
 - `npm start`: against the backend on localhost:8080
 - `npm run start:mock`: with sample data, no backend needed for mocked endpoints
 - `npm run lint`, `npm run format`, `npm test -- --watch=false`, `npm run build`
+- `npm run test:tools`: tests for the custom lint rule
 - `npm run check:no-mocks`: after a production build
 
 ## Architecture

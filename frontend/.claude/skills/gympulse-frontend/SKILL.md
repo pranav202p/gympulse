@@ -65,6 +65,7 @@ lint rules or add `any` to get a pass.
 npm run lint
 npm run format:check
 npm test -- --watch=false
+npm run test:tools
 npm run build
 npm run check:no-mocks
 ```
