@@ -1,0 +1,59 @@
+<h1>Sample Gym North</h1>
+<p class="note">Component gallery with sample data</p>
+
+<section aria-label="Equipment list">
+  <ul class="row-list">
+    @for (item of equipment; track item.id) {
+      <li>
+        <app-equipment-row [equipment]="item">
+          @if (item.status !== 'FULL') {
+            <button
+              app-button
+              type="button"
+              [pending]="starting() === item.name"
+              (click)="start(item.name)"
+            >
+              Start using<span class="visually-hidden"> {{ item.name }}</span>
+            </button>
+          }
+        </app-equipment-row>
+      </li>
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="edge">
+  <h2 id="edge">Edge cases</h2>
+  <ul class="row-list">
+    @for (item of edgeCases; track item.id) {
+      <li><app-equipment-row [equipment]="item" /></li>
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="buttons">
+  <h2 id="buttons">Buttons</h2>
+  <div class="buttons">
+    <button app-button type="button">Start using</button>
+    <button app-button type="button" [pending]="true">Start using</button>
+    <button app-button type="button" disabled>Start using</button>
+    <button app-button type="button" variant="secondary">Finish</button>
+    <button app-button type="button" variant="secondary" [pending]="true">Finish</button>
+  </div>
+</section>
+
+<section aria-labelledby="loading">
+  <h2 id="loading">Loading</h2>
+  <app-list-skeleton [rows]="3" />
+</section>
+
+<section aria-label="Empty and error">
+  <app-state-message heading="No equipment here yet">
+    <p>This gym has not added any equipment. Try another gym.</p>
+    <button app-button type="button" variant="secondary">Change gym</button>
+  </app-state-message>
+  <app-state-message kind="error" heading="Equipment could not be loaded">
+    <p>Check your connection and try again.</p>
+    <button app-button type="button">Try again</button>
+  </app-state-message>
+</section>

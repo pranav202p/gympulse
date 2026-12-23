@@ -1,1 +1,144 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@fontsource-variable/archivo/wght.css';
+
+/* Design tokens. Components use these, never raw values.
+   tools/contrast.test.mjs checks the colour pairs in both themes. */
+:root {
+  color-scheme: light dark;
+
+  --page: #eef0f1;
+  --surface: #ffffff;
+  --text: #15181b;
+  --text-muted: #545c63;
+  --divider: #d9dde0;
+  --control: #7b848c;
+  --action: #0b57c2;
+  --on-action: #ffffff;
+  --status-available: #0b6b3a;
+  --status-limited: #7a5200;
+  --status-full: #b3261e;
+
+  --font: 'Archivo Variable', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.75rem;
+  --weight-medium: 500;
+  --weight-strong: 650;
+  --weight-display: 750;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --target: 2.75rem;
+  --content-width: 67.5rem;
+  --motion-slow: 1.2s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121416;
+    --surface: #1b1e21;
+    --text: #f1f3f4;
+    --text-muted: #a9b1b8;
+    --divider: #30353a;
+    --control: #7b858e;
+    --action: #7fb0ff;
+    --on-action: #0c1a30;
+    --status-available: #5fd08a;
+    --status-limited: #f2be3f;
+    --status-full: #ff8a80;
+  }
+}
+
+/* Any element with data-status exposes the matching colour to its content. */
+[data-status] {
+  --status-color: var(--text-muted);
+}
+[data-status='AVAILABLE'] {
+  --status-color: var(--status-available);
+}
+[data-status='LIMITED'] {
+  --status-color: var(--status-limited);
+}
+[data-status='FULL'] {
+  --status-color: var(--status-full);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 var(--text-md) / 1.45 var(--font);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h2,
+h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A single surface holding rows, shared by lists and their loading state. */
+.row-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+}
+.row-list > * + * {
+  border-top: 1px solid var(--divider);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,61 @@
+.meter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  block-size: 2.25rem;
+  padding-inline: var(--space-3);
+}
+
+/* The bar the plates sit on. */
+.meter::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  block-size: 0.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--control);
+}
+
+.plate,
+.track {
+  position: relative;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--control);
+}
+
+.plate {
+  inline-size: 0.75rem;
+  block-size: 2.125rem;
+}
+
+.plate.filled,
+.fill {
+  background: var(--status-color);
+  box-shadow: none;
+}
+
+.track {
+  inline-size: 10rem;
+  block-size: 1.25rem;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  block-size: 100%;
+}
+
+/* Forced colours remove backgrounds and shadows, so draw the state with borders. */
+@media (forced-colors: active) {
+  .plate,
+  .track {
+    border: 2px solid CanvasText;
+  }
+  .plate.filled,
+  .fill {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

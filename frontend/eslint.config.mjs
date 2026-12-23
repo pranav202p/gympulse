@@ -27,7 +27,7 @@ export default defineConfig([
       '@angular-eslint/prefer-signals': 'error',
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'app', style: 'kebab-case' },
+        { type: ['element', 'attribute'], prefix: 'app', style: 'kebab-case' },
       ],
       '@angular-eslint/directive-selector': [
         'error',

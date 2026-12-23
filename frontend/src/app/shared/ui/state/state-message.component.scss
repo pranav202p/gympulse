@@ -1,0 +1,7 @@
+.message {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-inline-size: 36rem;
+  padding: var(--space-5) var(--space-4);
+}

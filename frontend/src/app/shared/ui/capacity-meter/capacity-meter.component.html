@@ -1,0 +1,11 @@
+@if (status() !== 'OUT_OF_SERVICE') {
+  <div class="meter" role="img" [attr.aria-label]="label()">
+    @if (usesPlates()) {
+      @for (filled of plates(); track $index) {
+        <span class="plate" [class.filled]="filled"></span>
+      }
+    } @else {
+      <span class="track"><span class="fill" [style.inline-size.%]="percent()"></span></span>
+    }
+  </div>
+}

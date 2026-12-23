@@ -68,6 +68,7 @@ npm test -- --watch=false
 npm run test:tools
 npm run build
 npm run check:no-mocks
+npm run build:mock
 ```
 
 If a check cannot run, say so in

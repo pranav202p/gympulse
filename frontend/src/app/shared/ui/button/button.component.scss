@@ -1,0 +1,66 @@
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target);
+  min-inline-size: var(--target);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--action);
+  color: var(--on-action);
+  font: var(--weight-strong) var(--text-md) / 1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:host(:hover) {
+  background: color-mix(in srgb, var(--action) 88%, var(--text));
+}
+
+:host(.secondary) {
+  border-color: var(--control);
+  background: var(--surface);
+  color: var(--text);
+}
+
+:host(.secondary:hover) {
+  background: var(--page);
+}
+
+:host(:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:host(.pending) {
+  cursor: progress;
+}
+
+/* A line that sweeps along the bottom edge. The label stays readable and the
+   width does not change. */
+:host(.pending)::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--space-2) 0.3125rem;
+  block-size: 0.1875rem;
+  border-radius: var(--radius-sm);
+  background: currentcolor;
+  transform-origin: left;
+  animation: sweep var(--motion-slow) ease-in-out infinite alternate;
+}
+
+@keyframes sweep {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+
+/* High contrast mode replaces backgrounds, so draw with a system colour. */
+@media (forced-colors: active) {
+  :host(.pending)::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}

@@ -13,7 +13,8 @@ Angular 22, SCSS, strict TypeScript, Vitest, no zone.js. Spring Boot backend on
 `http://localhost:8080`, base path `/api/v1`. The remote is a GitHub repository.
 The intended folder layout is in `frontend/docs/folder_structure.md`.
 
-`src/app` holds only the root component; each slice adds the folders it needs.
+Each slice adds the folders it needs under `src/app`. `npm run start:mock` serves
+every shared component at `/gallery`; add new ones there.
 
 ## Roadmap
 
@@ -21,11 +22,11 @@ Status: `todo`, `in review`, `done`.
 
 | # | Slice | Contains | Status |
 |---|---|---|---|
-| 0 | foundation | Angular 22, lint, CI, dev proxy, mocks, `CLAUDE.md` | in review |
-| 1 | design-system | Tokens, themes, app shell, button, field, status badge, empty/error/loading states | todo |
-| 2 | auth | Login, register, token handling, interceptors, guards | todo |
+| 0 | foundation | Angular 22, lint, CI, dev proxy, mocks, `CLAUDE.md` | done |
+| 1 | design-system | Tokens, themes, app shell, button, capacity meter, availability, equipment row, empty/error/loading states | in review |
+| 2 | auth | Login, register, form fields, token handling, interceptors, guards | todo |
 | 3 | gyms | Gym list and selection | todo |
-| 4 | equipment-list | Availability per gym, filter by type and status | todo |
+| 4 | equipment-list | Availability per gym from the existing equipment row, filter by type and status | todo |
 | 5 | sessions | Start, finish, elapsed time, restore after reload | todo |
 | 6 | realtime | STOMP updates, reconnect and refetch | todo |
 | 7 | admin | Gym and equipment management, role guard | todo |
@@ -57,7 +58,7 @@ token in `sessionStorage`, contract first with development mocks.
 | Equipment list | `GET /gyms/{id}/equipment` | `GET /equipment`, always empty | Blocks slice 4 without a mock |
 | Equipment by id, delete | Work by UUID | Take a `Long`; return null and do nothing | Not usable |
 | Equipment update | `PUT /equipment/{id}` | Missing | Blocks editing |
-| Equipment type | Includes `OTHER` | `FUNCTIONAL` instead | Agree one list |
+| Equipment type | Includes `OTHER` | `FUNCTIONAL` instead | Unknown types show as "Other"; agree one list |
 | Equipment status | LIMITED from half full | LIMITED from the first user; adds `OUT_OF_SERVICE` | Show the server's value; never compute it |
 | Occupied count | Computed from sessions | Sent by the client on create | Agree before the admin form |
 | `/users/me/session`, start, finish | Defined | Missing | Blocks slice 5 without a mock |
